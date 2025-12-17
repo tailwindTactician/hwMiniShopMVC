@@ -1,0 +1,16 @@
+﻿@model List<MiniShopMVC.Models.Entities.Order>
+
+<h2>Orders</h2>
+
+@foreach (var order in Model)
+{
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px">
+        <b>@order.CustomerName</b> - @order.CustomerPhone
+        <ul>
+            @foreach (var po in order.ProductOrders)
+            {
+                <li>@po.Product.Name</li>
+            }
+        </ul>
+    </div>
+}

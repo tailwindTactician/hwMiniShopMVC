@@ -1,0 +1,21 @@
+﻿@model MiniShopMVC.Models.CategoryAddViewModel
+@{
+    ViewData["Title"] = "Обновить категорию";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Обновить категорию</h2>
+
+    <form asp-controller="Category" asp-action="Update" method="post">
+        <input type="hidden" asp-for="Id" value="@ViewBag.CategoryId" />
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Название категории</label>
+            <input asp-for="Name" class="form-control" placeholder="Введите новое название" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Отмена</a>
+    </form>
+</div>

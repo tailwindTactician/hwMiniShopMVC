@@ -1,0 +1,39 @@
+﻿@model List<MiniShopMVC.Models.Entities.Product>
+@{
+    ViewData["Title"] = ViewBag.Title;
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Список продуктов</h2>
+        <a asp-action="Create" class="btn btn-primary">Добавить продукт</a>
+    </div>
+
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="text-muted">@product.Description</p>
+                            <p>Категория: @product.Category.Name</p>
+                            <p>Цена: @product.Price.ToString("C")</p>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <a href="@Url.Action("Update", "Product", new { id = product.Id })" class="btn btn-sm btn-warning">
+                                Редактировать
+                            </a>
+                            <form asp-action="Delete" asp-route-id="@product.Id" method="post" class="m-0">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Удалить продукт?');">
+                                    Удалить
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,19 @@
+﻿@model MiniShopMVC.Models.Entities.Category
+@{
+    ViewData["Title"] = "Добавить категорию";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Добавить категорию</h2>`
+
+    <form asp-controller="Category" asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Название категории</label>
+            <input asp-for="Name" class="form-control" placeholder="Введите название категории" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Отмена</a>
+    </form>
+</div>
